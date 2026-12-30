@@ -1,0 +1,17 @@
+load(":prebuilt_protoc.bzl", "PROTOC_PLATFORMS")
+
+package(default_visibility = ["//visibility:public"])
+
+toolchain_type(
+    name = "protoc_toolchain_type",
+)
+
+[
+    toolchain(
+        name = "protoc_{}_toolchain".format(platform.replace("-", "_")),
+        exec_compatible_with = meta["compatible_with"],
+        toolchain = "@prebuilt_protoc_{}//:toolchain".format(platform.replace("-", "_")),
+        toolchain_type = ":protoc_toolchain_type",
+    )
+    for platform, meta in PROTOC_PLATFORMS.items()
+]

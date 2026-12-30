@@ -18,10 +18,10 @@ load("@google_bazel_common//testing:test_defs.bzl", "gen_java_tests")
 # Produce an unshaded export jar based on :compiler_lib
 load("@rules_jvm_external//:defs.bzl", "java_export")
 load("@rules_pkg//pkg:zip.bzl", "pkg_zip")
-load("//:bazel/expand_template_with_defines.bzl", "expand_template_with_defines")
-load("//:bazel/oss_java_library.bzl", "oss_java_library")
-load("//:bazel/sonatype_artifact_bundle.bzl", "sonatype_artifact_bundle")
-load("//:bazel/typedast.bzl", "typedast")
+load("//bazel:expand_template_with_defines.bzl", "expand_template_with_defines")
+load("//bazel:oss_java_library.bzl", "oss_java_library")
+load("//bazel:sonatype_artifact_bundle.bzl", "sonatype_artifact_bundle")
+load("//bazel:typedast.bzl", "typedast")
 
 package(licenses = ["notice"])
 
@@ -38,6 +38,7 @@ filegroup(
         ":compiler_shaded_bundle",
         ":compiler_unshaded_bundle",
     ],
+    tags = ["manual"],
 )
 
 sonatype_artifact_bundle(
@@ -47,6 +48,7 @@ sonatype_artifact_bundle(
     javadoc = ":compiler_lib_no_runtime_libs.javadoc",
     pom = "maven/closure-compiler.pom.xml",
     sources = ":compiler_lib_no_runtime_libs.sources",
+    tags = ["manual"],
 )
 
 sonatype_artifact_bundle(
@@ -56,6 +58,7 @@ sonatype_artifact_bundle(
     javadoc = ":compiler_lib_no_runtime_libs.javadoc",
     pom = ":compiler_unshaded-pom",
     sources = ":compiler_lib_no_runtime_libs.sources",
+    tags = ["manual"],
 )
 
 sonatype_artifact_bundle(
@@ -63,24 +66,28 @@ sonatype_artifact_bundle(
     artifact_id = "closure-compiler-externs",
     jar = ":externs",
     pom = "maven/closure-compiler-externs.pom.xml",
+    tags = ["manual"],
 )
 
 sonatype_artifact_bundle(
     name = "compiler_main_bundle",
     artifact_id = "closure-compiler-main",
     pom = "maven/closure-compiler-main.pom.xml",
+    tags = ["manual"],
 )
 
 sonatype_artifact_bundle(
     name = "compiler_parent_bundle",
     artifact_id = "closure-compiler-parent",
     pom = "maven/closure-compiler-parent.pom.xml",
+    tags = ["manual"],
 )
 
 jar_jar(
     name = "compiler_shaded",
     input_jar = ":compiler_uberjar_deploy.jar",
     rules = "rules.jarjar",
+    tags = ["manual"],
 )
 
 java_binary(
@@ -89,6 +96,7 @@ java_binary(
     resources = [
         ":LICENSE",
     ],
+    tags = ["manual"],
     runtime_deps = [":compiler_lib"],
 )
 
@@ -303,10 +311,6 @@ gen_java_tests(
         "//src/com/google/javascript/jscomp/conformance:conformance_java_proto",
         "//src/com/google/javascript/rhino/typed_ast:typed_ast_java_proto",
         "@google_bazel_common//third_party/java/auto:value",
-        "@google_bazel_common//third_party/java/junit",
-        "@google_bazel_common//third_party/java/mockito",
-        "@google_bazel_common//third_party/java/truth",
-        "@google_bazel_common//third_party/java/truth/extensions:proto",
         "@maven//:args4j_args4j",
         "@maven//:com_google_code_gson_gson",
         "@maven//:com_google_errorprone_error_prone_annotations",
@@ -316,8 +320,13 @@ gen_java_tests(
         "@maven//:com_google_jimfs_jimfs",
         "@maven//:com_google_protobuf_protobuf_java",
         "@maven//:com_google_re2j_re2j",
+        "@maven//:com_google_truth_extensions_truth_java8_extension",
+        "@maven//:com_google_truth_extensions_truth_proto_extension",
+        "@maven//:com_google_truth_truth",
         "@maven//:io_github_java_diff_utils_java_diff_utils",
+        "@maven//:junit_junit",
         "@maven//:org_jspecify_jspecify",
+        "@maven//:org_mockito_mockito_core",
     ],
 )
 

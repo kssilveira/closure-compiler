@@ -39,14 +39,20 @@ def oss_java_library(
         **_copy_and_merge(shared_attrs, java_attrs)
     )
 
+    javadoc_merged = _copy_and_merge(shared_attrs, javadoc_attrs)
+    javadoc_tags = list(javadoc_merged.get("tags", []))
+    if "manual" not in javadoc_tags:
+        javadoc_tags.append("manual")
+    javadoc_merged["tags"] = javadoc_tags
     javadoc_library(
         name = name + ".javadoc",
-        **_copy_and_merge(shared_attrs, javadoc_attrs)
+        **javadoc_merged
     )
 
     native.alias(
         name = name + ".sources",
         actual = "lib{0}-src.jar".format(name),
+        tags = ["manual"],
     )
 
 def _copy_and_merge(to_copy, to_merge):

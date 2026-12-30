@@ -1,6 +1,6 @@
 bazel_dep(name = "rules_java", version = "9.3.0")
 bazel_dep(name = "rules_pkg", version = "1.1.0")
-bazel_dep(name = "protobuf", version = "36.2")
+bazel_dep(name = "platforms", version = "1.0.0")
 bazel_dep(name = "bazel_jar_jar", version = "0.1.5")
 bazel_dep(name = "google_bazel_common", version = "0.0.1")
 git_override(
@@ -63,9 +63,28 @@ ADDITIONAL_LICENSES = {
 
 ## END_MAVEN_ARTIFACTS_LIST
 
+TEST_MAVEN_ARTIFACTS = [
+    "com.google.truth:truth:1.4.4",
+    "com.google.truth.extensions:truth-java8-extension:1.4.4",
+    "com.google.truth.extensions:truth-proto-extension:1.4.4",
+    "junit:junit:4.13.2",
+    "org.mockito:mockito-core:5.4.0",
+]
+
+prebuilt_protoc = use_extension("//bazel:prebuilt_protoc.bzl", "prebuilt_protoc")
+use_repo(
+    prebuilt_protoc,
+    "prebuilt_protoc_linux_aarch_64",
+    "prebuilt_protoc_linux_x86_64",
+    "prebuilt_protoc_osx_aarch_64",
+    "prebuilt_protoc_osx_x86_64",
+    "prebuilt_protoc_win64",
+)
+register_toolchains("//bazel:all")
+
 maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
 maven.install(
-    artifacts = MAVEN_ARTIFACTS,
+    artifacts = MAVEN_ARTIFACTS + TEST_MAVEN_ARTIFACTS,
     known_contributing_modules = [
         "",
         "protobuf",

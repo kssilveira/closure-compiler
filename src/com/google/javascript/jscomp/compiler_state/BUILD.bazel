@@ -12,23 +12,17 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-load("@protobuf//bazel:java_proto_library.bzl", "java_proto_library")
-load("@protobuf//bazel:proto_library.bzl", "proto_library")
+load("//bazel:java_proto.bzl", "prebuilt_java_proto_library")
 
 package(
     default_visibility = ["//visibility:public"],
     licenses = ["notice"],
 )
 
-proto_library(
-    name = "compiler_state_proto",
+prebuilt_java_proto_library(
+    name = "compiler_state_java_proto",
     srcs = ["compiler_state.proto"],
     deps = [
-        "//src/com/google/javascript/jscomp/conformance:conformance_proto",
+        "//src/com/google/javascript/jscomp/conformance:conformance_java_proto",
     ],
-)
-
-java_proto_library(
-    name = "compiler_state_java_proto",
-    deps = [":compiler_state_proto"],
 )
