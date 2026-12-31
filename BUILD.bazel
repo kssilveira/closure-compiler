@@ -13,13 +13,12 @@
 # limitations under the License.
 
 load("@bazel_jar_jar//:jar_jar.bzl", "jar_jar")
-load("@google_bazel_common//testing:test_defs.bzl", "gen_java_tests")
-
-# Produce an unshaded export jar based on :compiler_lib
+load("@google_bazel_common//tools/javadoc:javadoc.bzl", "javadoc_library")
 load("@rules_jvm_external//:defs.bzl", "java_export")
 load("@rules_pkg//pkg:zip.bzl", "pkg_zip")
 load("//bazel:expand_template_with_defines.bzl", "expand_template_with_defines")
-load("//bazel:oss_java_library.bzl", "oss_java_library")
+load("//bazel:generated_prod.bzl", "ALL_PROD_TARGETS", "BOOTSTRAP_PROD_TARGETS", "define_prod_targets")
+load("//bazel:generated_tests.bzl", "define_test_targets")
 load("//bazel:sonatype_artifact_bundle.bzl", "sonatype_artifact_bundle")
 load("//bazel:typedast.bzl", "typedast")
 
@@ -166,15 +165,41 @@ java_library(
     resources = [":externs_zip"],
 )
 
+define_prod_targets()
+
 java_library(
-    name = "compiler_lib",
+    name = "core_resources",
+    resources = [
+        ":LICENSE",
+        ":THIRD_PARTY_NOTICES",
+        ":externs_zip",
+    ] + glob([
+        "lib/*.js",
+        "src/**/*.properties",
+    ]),
+)
+
+java_library(
+    name = "runtime_libs_resources",
     resources = [
         ":runtime_libs_srcs",
         ":runtime_libs_typedast",
         ":src/java/com/google/javascript/jscomp/js/polyfills.txt",
         ":src/java/com/google/javascript/jscomp/js/transpilation_libs.txt",
     ],
-    exports = [":compiler_lib_no_runtime_libs"],
+)
+
+java_library(
+    name = "typedast_bootstrap_lib",
+    exports = BOOTSTRAP_PROD_TARGETS + [":core_resources"],
+)
+
+java_library(
+    name = "compiler_lib",
+    exports = [
+        ":compiler_lib_no_runtime_libs",
+        ":runtime_libs_resources",
+    ],
 )
 
 typedast(
@@ -215,57 +240,89 @@ filegroup(
 
 java_binary(
     name = "compiler_unshaded_no_runtime_libs",
-    main_class = "com.google.javascript.jscomp.CommandLineRunner",
+    main_class = "com.google.javascript.jscomp.TypedAstBootstrapRunner",
     resources = [
         ":LICENSE",
         ":THIRD_PARTY_NOTICES",
     ],
-    runtime_deps = [":compiler_lib_no_runtime_libs"],
+    runtime_deps = [":typedast_bootstrap_lib"],
 )
 
-oss_java_library(
+java_library(
     name = "compiler_lib_no_runtime_libs",
-    java_attrs = dict(
-        resources = [
-            ":LICENSE",
-            ":THIRD_PARTY_NOTICES",
-            ":externs_zip",
-        ] + glob([
-            "lib/*.js",
-            "src/**/*.properties",
-        ]),
-    ),
-    javadoc_attrs = dict(),
-    shared_attrs = dict(
-        srcs = [
-            ":CommandLineRunnerVersion",
-        ] + glob(
-            [
-                "src/com/google/**/*.java",
-            ],
-            exclude = [
-                "**/debugger/**/*.java",
-                "**/testing/**/*.java",
-                "**/webservice/**/*.java",
-            ],
-        ),
-        deps = [
-            "//src/com/google/debugging/sourcemap/proto:mapping_java_proto",
-            "//src/com/google/javascript/jscomp/compiler_state:compiler_state_java_proto",
-            "//src/com/google/javascript/jscomp/conformance:conformance_java_proto",
-            "//src/com/google/javascript/rhino/typed_ast:typed_ast_java_proto",
-            "@google_bazel_common//third_party/java/auto:value",
-            "@maven//:args4j_args4j",
-            "@maven//:com_google_code_gson_gson",
-            "@maven//:com_google_errorprone_error_prone_annotations",
-            "@maven//:com_google_guava_failureaccess",
-            "@maven//:com_google_guava_guava",
-            "@maven//:com_google_protobuf_protobuf_java",
-            "@maven//:com_google_re2j_re2j",
-            "@maven//:org_apache_ant_ant",
-            "@maven//:org_jspecify_jspecify",
+    exports = ALL_PROD_TARGETS + [":core_resources"],
+)
+
+javadoc_library(
+    name = "compiler_lib_no_runtime_libs.javadoc",
+    srcs = [
+        ":CommandLineRunnerVersion",
+    ] + glob(
+        [
+            "src/com/google/**/*.java",
+        ],
+        exclude = [
+            "**/debugger/**/*.java",
+            "**/testing/**/*.java",
+            "**/webservice/**/*.java",
         ],
     ),
+    tags = ["manual"],
+    deps = [
+        "//src/com/google/debugging/sourcemap/proto:mapping_java_proto",
+        "//src/com/google/javascript/jscomp/compiler_state:compiler_state_java_proto",
+        "//src/com/google/javascript/jscomp/conformance:conformance_java_proto",
+        "//src/com/google/javascript/rhino/typed_ast:typed_ast_java_proto",
+        "@google_bazel_common//third_party/java/auto:value",
+        "@maven//:args4j_args4j",
+        "@maven//:com_google_code_gson_gson",
+        "@maven//:com_google_errorprone_error_prone_annotations",
+        "@maven//:com_google_guava_failureaccess",
+        "@maven//:com_google_guava_guava",
+        "@maven//:com_google_protobuf_protobuf_java",
+        "@maven//:com_google_re2j_re2j",
+        "@maven//:org_apache_ant_ant",
+        "@maven//:org_jspecify_jspecify",
+    ],
+)
+
+java_library(
+    name = "compiler_lib_no_runtime_libs.sources_helper",
+    srcs = [
+        ":CommandLineRunnerVersion",
+    ] + glob(
+        [
+            "src/com/google/**/*.java",
+        ],
+        exclude = [
+            "**/debugger/**/*.java",
+            "**/testing/**/*.java",
+            "**/webservice/**/*.java",
+        ],
+    ),
+    tags = ["manual"],
+    deps = [
+        "//src/com/google/debugging/sourcemap/proto:mapping_java_proto",
+        "//src/com/google/javascript/jscomp/compiler_state:compiler_state_java_proto",
+        "//src/com/google/javascript/jscomp/conformance:conformance_java_proto",
+        "//src/com/google/javascript/rhino/typed_ast:typed_ast_java_proto",
+        "@google_bazel_common//third_party/java/auto:value",
+        "@maven//:args4j_args4j",
+        "@maven//:com_google_code_gson_gson",
+        "@maven//:com_google_errorprone_error_prone_annotations",
+        "@maven//:com_google_guava_failureaccess",
+        "@maven//:com_google_guava_guava",
+        "@maven//:com_google_protobuf_protobuf_java",
+        "@maven//:com_google_re2j_re2j",
+        "@maven//:org_apache_ant_ant",
+        "@maven//:org_jspecify_jspecify",
+    ],
+)
+
+alias(
+    name = "compiler_lib_no_runtime_libs.sources",
+    actual = "libcompiler_lib_no_runtime_libs.sources_helper-src.jar",
+    tags = ["manual"],
 )
 
 pkg_zip(
@@ -294,41 +351,7 @@ expand_template_with_defines(
 # To test `a/b/FooTest.java`: `blaze test //:a/b/Foo`
 #
 # Only files ending in `*Test.java` are considered tests.
-gen_java_tests(
-    name = "compiler_tests",
-    srcs = glob(
-        include = [
-            "test/**/*.java",
-            "src/**/testing/**/*.java",
-        ],
-    ),
-    prefix_path = "test/",
-    deps = [
-        ":compiler_lib",
-        ":compiler_tests_resources",
-        "//src/com/google/debugging/sourcemap/proto:mapping_java_proto",
-        "//src/com/google/javascript/jscomp/compiler_state:compiler_state_java_proto",
-        "//src/com/google/javascript/jscomp/conformance:conformance_java_proto",
-        "//src/com/google/javascript/rhino/typed_ast:typed_ast_java_proto",
-        "@google_bazel_common//third_party/java/auto:value",
-        "@maven//:args4j_args4j",
-        "@maven//:com_google_code_gson_gson",
-        "@maven//:com_google_errorprone_error_prone_annotations",
-        "@maven//:com_google_guava_failureaccess",
-        "@maven//:com_google_guava_guava",
-        "@maven//:com_google_guava_guava_testlib",
-        "@maven//:com_google_jimfs_jimfs",
-        "@maven//:com_google_protobuf_protobuf_java",
-        "@maven//:com_google_re2j_re2j",
-        "@maven//:com_google_truth_extensions_truth_java8_extension",
-        "@maven//:com_google_truth_extensions_truth_proto_extension",
-        "@maven//:com_google_truth_truth",
-        "@maven//:io_github_java_diff_utils_java_diff_utils",
-        "@maven//:junit_junit",
-        "@maven//:org_jspecify_jspecify",
-        "@maven//:org_mockito_mockito_core",
-    ],
-)
+define_test_targets()
 
 java_library(
     name = "compiler_tests_resources",

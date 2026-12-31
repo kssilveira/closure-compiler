@@ -44,7 +44,7 @@ import com.google.javascript.jscomp.lint.CheckVar;
  */
 class LintPassConfig extends PassConfig.PassConfigDelegate {
   LintPassConfig(CompilerOptions options) {
-    super(new DefaultPassConfig(options));
+    super(PassConfigFactory.createDefault(options));
   }
 
   @Override

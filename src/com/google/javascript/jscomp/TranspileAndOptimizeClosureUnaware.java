@@ -154,7 +154,7 @@ class TranspileAndOptimizeClosureUnaware implements CompilerPass {
     private final PassFactory injectRuntimeLibs;
 
     private RuntimeLibInjectionPassConfig(CompilerOptions options, PassFactory injectRuntimeLibs) {
-      super(new DefaultPassConfig(options));
+      super(PassConfigFactory.createDefault(options));
       this.injectRuntimeLibs = injectRuntimeLibs;
     }
 

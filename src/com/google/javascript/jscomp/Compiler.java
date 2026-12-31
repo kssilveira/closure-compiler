@@ -401,7 +401,7 @@ public class Compiler extends AbstractCompiler implements ErrorHandler, SourceFi
     switch (options.getShouldValidateRequiredInlinings()) {
       case TRUE -> {
         var sufficientOptimizations =
-            InlineFunctions.checkOptimizationLevelSupportsRequireInlining(options);
+            RequireInliningCheck.checkOptimizationLevelSupportsRequireInlining(options);
         checkState(
             sufficientOptimizations.shouldValidate(),
             "shouldValidateRequiredInlinings cannot be set unless CompilerOptions enables"
@@ -413,7 +413,7 @@ public class Compiler extends AbstractCompiler implements ErrorHandler, SourceFi
       }
       case UNKNOWN ->
           options.setValidateRequiredInlinings(
-              InlineFunctions.checkOptimizationLevelSupportsRequireInlining(options)
+              RequireInliningCheck.checkOptimizationLevelSupportsRequireInlining(options)
                   .shouldValidate());
     }
 
@@ -1284,7 +1284,7 @@ public class Compiler extends AbstractCompiler implements ErrorHandler, SourceFi
 
   /** Create the passes object. Clients should use setPassConfig instead of overriding this. */
   protected PassConfig createPassConfigInternal() {
-    return new DefaultPassConfig(options);
+    return PassConfigFactory.createDefault(options);
   }
 
   /**
@@ -2011,14 +2011,6 @@ public class Compiler extends AbstractCompiler implements ErrorHandler, SourceFi
     this.typedScopeCreator = null;
   }
 
-  DefaultPassConfig ensureDefaultPassConfig() {
-    PassConfig passes = getPassConfig().getBasePassConfig();
-    checkState(
-        passes instanceof DefaultPassConfig,
-        "PassConfigs must eventually delegate to the DefaultPassConfig");
-    return (DefaultPassConfig) passes;
-  }
-
   public SymbolTable buildKnownSymbolTable() {
     SymbolTable symbolTable =
         new SymbolTable(
@@ -2044,7 +2036,7 @@ public class Compiler extends AbstractCompiler implements ErrorHandler, SourceFi
     symbolTable.addSymbolsFrom(refCollector);
 
     PreprocessorSymbolTable preprocessorSymbolTable =
-        ensureDefaultPassConfig().getPreprocessorSymbolTable();
+        getPassConfig().getPreprocessorSymbolTable();
     if (preprocessorSymbolTable != null) {
       symbolTable.addSymbolsFrom(preprocessorSymbolTable);
     }

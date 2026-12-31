@@ -16,6 +16,8 @@
 
 package com.google.javascript.jscomp;
 
+import org.jspecify.annotations.Nullable;
+
 /** Pass factories and meta-data for native Compiler passes. */
 public abstract class PassConfig {
 
@@ -76,6 +78,11 @@ public abstract class PassConfig {
     return current;
   }
 
+  /** Returns the preprocessor symbol table if this config records one. */
+  public @Nullable PreprocessorSymbolTable getPreprocessorSymbolTable() {
+    return null;
+  }
+
   /** An implementation of PassConfig that just proxies all its method calls into an inner class. */
   public static class PassConfigDelegate extends PassConfig {
 
@@ -109,6 +116,11 @@ public abstract class PassConfig {
     @Override
     protected PassListBuilder getTranspileOnlyPasses() {
       return delegate.getTranspileOnlyPasses();
+    }
+
+    @Override
+    public @Nullable PreprocessorSymbolTable getPreprocessorSymbolTable() {
+      return delegate.getPreprocessorSymbolTable();
     }
   }
 }
