@@ -1,4 +1,4 @@
-"""Auto-generated Level 2 decoupled test helpers & per-test targets by gen_modular_build.py."""
+"""Auto-generated Level 1 decoupled test helpers & per-test targets by gen_modular_build.py."""
 
 load("@rules_java//java:defs.bzl", "java_library", "java_test")
 
@@ -10,7 +10,7 @@ def define_test_targets():
             "src/com/google/javascript/jscomp/parsing/parser/testing/FeatureSetSubject.java",
         ],
         deps = [
-            ":parser_trees",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -28,7 +28,6 @@ def define_test_targets():
         ],
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:org_jspecify_jspecify",
@@ -43,7 +42,7 @@ def define_test_targets():
             "src/com/google/javascript/jscomp/testing/ColorSubject.java",
         ],
         deps = [
-            ":colors",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -91,9 +90,7 @@ def define_test_targets():
             "src/com/google/javascript/jscomp/testing/JSCompCorrespondences.java",
         ],
         deps = [
-            ":base",
             ":jscomp_core",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -128,7 +125,6 @@ def define_test_targets():
         ],
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_rhino_testing_typesubject",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -210,7 +206,6 @@ def define_test_targets():
         ],
         deps = [
             ":jscomp_core",
-            ":refactoring",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -228,7 +223,7 @@ def define_test_targets():
             "src/com/google/javascript/refactoring/testing/SuggestedFixes.java",
         ],
         deps = [
-            ":refactoring",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -246,7 +241,7 @@ def define_test_targets():
             "src/com/google/javascript/rhino/testing/AbstractStaticScope.java",
         ],
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:org_jspecify_jspecify",
         ],
@@ -260,7 +255,7 @@ def define_test_targets():
             "src/com/google/javascript/rhino/testing/Asserts.java",
         ],
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             ":th_src_com_google_javascript_rhino_testing_testerrorreporter",
             ":th_src_com_google_javascript_rhino_testing_typesubject",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -280,7 +275,7 @@ def define_test_targets():
             "src/com/google/javascript/rhino/testing/BaseJSTypeTestCase.java",
         ],
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             ":th_src_com_google_javascript_rhino_testing_testerrorreporter",
             ":th_src_com_google_javascript_rhino_testing_typesubject",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -300,7 +295,7 @@ def define_test_targets():
             "src/com/google/javascript/rhino/testing/MapBasedScope.java",
         ],
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             ":th_src_com_google_javascript_rhino_testing_abstractstaticscope",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -316,7 +311,7 @@ def define_test_targets():
             "src/com/google/javascript/rhino/testing/NodeSubject.java",
         ],
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             ":th_src_com_google_javascript_jscomp_testing_colorsubject",
             ":th_src_com_google_javascript_rhino_testing_textdifffactsbuilder",
             ":th_src_com_google_javascript_rhino_testing_typesubject",
@@ -336,7 +331,7 @@ def define_test_targets():
             "src/com/google/javascript/rhino/testing/TemplateTypeMapSubject.java",
         ],
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -353,7 +348,7 @@ def define_test_targets():
             "src/com/google/javascript/rhino/testing/TestErrorReporter.java",
         ],
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -387,7 +382,7 @@ def define_test_targets():
             "src/com/google/javascript/rhino/testing/TypeSubject.java",
         ],
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -445,8 +440,6 @@ def define_test_targets():
         deps = [
             ":default_pass_config",
             ":jscomp_core",
-            ":parsing",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -472,13 +465,10 @@ def define_test_targets():
         ],
         deps = [
             ":jscomp_core",
-            ":parsing",
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_src_com_google_javascript_rhino_testing_basejstypetestcase",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
-            ":type",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -500,9 +490,7 @@ def define_test_targets():
         ],
         deps = [
             ":jscomp_core",
-            ":parser_trees",
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_jscompcorrespondences",
             ":th_src_com_google_javascript_rhino_testing_testerrorreporter",
             ":th_src_com_google_javascript_rhino_testing_typesubject",
@@ -549,8 +537,6 @@ def define_test_targets():
         ],
         deps = [
             ":jscomp_core",
-            ":pass_other",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_jschunkgraphbuilder",
             ":th_src_com_google_javascript_jscomp_testing_jscompcorrespondences",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
@@ -596,8 +582,7 @@ def define_test_targets():
         ],
         deps = [
             ":jscomp_core",
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -615,11 +600,8 @@ def define_test_targets():
         ],
         deps = [
             ":jscomp_core",
-            ":parser_trees",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_jscompcorrespondences",
             ":th_test_com_google_javascript_jscomp_compilertypetestcase",
-            ":type",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -640,7 +622,7 @@ def define_test_targets():
             "test/com/google/javascript/rhino/jstype/UnitTestingJSType.java",
         ],
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:org_jspecify_jspecify",
         ],
@@ -772,8 +754,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.AliasStringsTest",
         deps = [
             ":jscomp_core",
-            ":pass_messages",
-            ":pass_other",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_jschunkgraphbuilder",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -791,7 +772,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.AngularPassTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -810,9 +790,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/AstAnalyzerTest.java"],
         test_class = "com.google.javascript.jscomp.AstAnalyzerTest",
         deps = [
-            ":colors",
             ":jscomp_core",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -827,9 +805,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/AstFactoryTest.java"],
         test_class = "com.google.javascript.jscomp.AstFactoryTest",
         deps = [
-            ":colors",
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_src_com_google_javascript_rhino_testing_mapbasedscope",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
@@ -851,8 +827,8 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/AstManipulationsTest.java"],
         test_class = "com.google.javascript.jscomp.AstManipulationsTest",
         deps = [
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -865,10 +841,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/AstValidatorTest.java"],
         test_class = "com.google.javascript.jscomp.AstValidatorTest",
         deps = [
-            ":colors",
             ":jscomp_core",
-            ":parser_trees",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -888,7 +861,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.BasicBlockTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -904,7 +876,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ChangeTrackerTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -920,7 +891,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ChangeVerifierTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -1007,7 +977,6 @@ def define_test_targets():
         deps = [
             "//src/com/google/javascript/jscomp/conformance:conformance_java_proto",
             ":jscomp_core",
-            ":pass_other",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -1061,7 +1030,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.CheckGoogJsImportTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -1078,7 +1046,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.CheckJsDocTest",
         deps = [
             ":jscomp_core",
-            ":parsing",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -1146,7 +1113,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.CheckSideEffectsTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -1246,7 +1212,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.CheckUnusedPrivatePropertiesInPolymerElementTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -1279,7 +1244,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ClosureCodeRemovalTest",
         deps = [
             ":jscomp_core",
-            ":pass_closure",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -1296,7 +1261,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ClosureCodingConventionTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -1312,7 +1276,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ClosureExportTypeClassifierTest",
         deps = [
             ":jscomp_core",
-            ":parsing",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -1332,8 +1295,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ClosureOptimizePrimitivesTest",
         deps = [
             ":jscomp_core",
-            ":parser_trees",
-            ":pass_closure",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_parsing_parser_testing_featuresetsubject",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -1351,11 +1313,9 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ClosureReverseAbstractInterpreterTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_rhino_testing_mapbasedscope",
             ":th_src_com_google_javascript_rhino_testing_typesubject",
             ":th_test_com_google_javascript_jscomp_compilertypetestcase",
-            ":type",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -1374,12 +1334,10 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ClosureRewriteModuleTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_codesubtree",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
-            ":type",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:junit_junit",
@@ -1396,7 +1354,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ClosureUnawarePhaseOptimizerTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -1414,9 +1371,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.CoalesceVariableNamesTest",
         deps = [
             ":jscomp_core",
-            ":pass_misc_opt",
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -1433,7 +1388,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.CodePrinterEs6TypedTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_codeprintertestbase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -1453,9 +1407,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/CodePrinterTest.java"],
         test_class = "com.google.javascript.jscomp.CodePrinterTest",
         deps = [
-            ":colors",
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_test_com_google_javascript_jscomp_codeprintertestbase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -1477,8 +1429,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.CollapseAnonymousFunctionsTest",
         deps = [
             ":jscomp_core",
-            ":pass_collapse",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -1496,7 +1447,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.CollapsePropertiesAndModuleRewritingTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -1530,7 +1480,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.CollapseVariableDeclarationsTest",
         deps = [
             ":jscomp_core",
-            ":pass_collapse",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -1547,7 +1497,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.CombinedCompilerPassTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -1564,7 +1513,6 @@ def define_test_targets():
         deps = [
             ":cli_lib",
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_jschunkgraphbuilder",
             ":th_src_com_google_javascript_jscomp_testing_jserrorsubject",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
@@ -1590,8 +1538,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.CompilerOptionsTest",
         deps = [
             ":jscomp_core",
-            ":parser_trees",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -1609,11 +1555,9 @@ def define_test_targets():
             "//src/com/google/debugging/sourcemap/proto:mapping_java_proto",
             "//src/com/google/javascript/jscomp/conformance:conformance_java_proto",
             "//src/com/google/javascript/rhino/typed_ast:typed_ast_java_proto",
-            ":base",
             ":cli_lib",
             ":default_pass_config",
             ":jscomp_core",
-            ":rhino_core",
             ":sourcemap",
             ":th_src_com_google_javascript_jscomp_testing_jscompcorrespondences",
             ":th_src_com_google_javascript_jscomp_testing_jserrorsubject",
@@ -1654,8 +1598,7 @@ def define_test_targets():
         deps = [
             "//src/com/google/javascript/jscomp/conformance:conformance_java_proto",
             ":jscomp_core",
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -1676,7 +1619,7 @@ def define_test_targets():
             "//src/com/google/javascript/jscomp/conformance:conformance_java_proto",
             ":default_pass_config",
             ":jscomp_core",
-            ":pass_other",
+            ":jscomp_opt_passes",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_protobuf_protobuf_java",
@@ -1693,7 +1636,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ConstCheckTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -1709,10 +1651,8 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/ControlFlowAnalysisTest.java"],
         test_class = "com.google.javascript.jscomp.ControlFlowAnalysisTest",
         deps = [
-            ":graph",
             ":jscomp_core",
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_codesubtree",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -1729,7 +1669,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ConvertChunksToESModulesTest",
         deps = [
             ":jscomp_core",
-            ":parser_trees",
             ":th_src_com_google_javascript_jscomp_testing_jschunkgraphbuilder",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -1750,7 +1689,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ConvertToDottedPropertiesTest",
         deps = [
             ":jscomp_core",
-            ":pass_normalize",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -1767,11 +1706,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.CreateSyntheticBlocksTest",
         deps = [
             ":jscomp_core",
-            ":parser_trees",
-            ":pass_normalize",
-            ":pass_other",
-            ":pass_peephole",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -1792,7 +1727,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.CrossChunkCodeMotionTest",
         deps = [
             ":jscomp_core",
-            ":pass_cross_chunk",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_jschunkgraphbuilder",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -1810,7 +1745,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.CrossChunkMethodMotionTest",
         deps = [
             ":jscomp_core",
-            ":pass_cross_chunk",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_jschunkgraphbuilder",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -1828,8 +1763,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.CrossChunkReferenceCollectorTest",
         deps = [
             ":jscomp_core",
-            ":pass_cross_chunk",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -1849,10 +1783,8 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/DataFlowAnalysisTest.java"],
         test_class = "com.google.javascript.jscomp.DataFlowAnalysisTest",
         deps = [
-            ":graph",
             ":jscomp_core",
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -1868,7 +1800,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.DeadAssignmentsEliminationTest",
         deps = [
             ":jscomp_core",
-            ":pass_dead_code",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -1885,7 +1817,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.DeadPropertyAssignmentEliminationTest",
         deps = [
             ":jscomp_core",
-            ":pass_dead_code",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -1918,7 +1850,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.DefaultCodingConventionTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -1950,9 +1881,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.DenormalizeTest",
         deps = [
             ":jscomp_core",
-            ":parser_trees",
-            ":pass_normalize",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -1968,10 +1897,8 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/DevirtualizeMethodsTest.java"],
         test_class = "com.google.javascript.jscomp.DevirtualizeMethodsTest",
         deps = [
-            ":colors",
             ":jscomp_core",
-            ":pass_optimize",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_colorsubject",
             ":th_src_com_google_javascript_jscomp_testing_jschunkgraphbuilder",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
@@ -2007,8 +1934,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.DiagnosticGroupsTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -2024,8 +1950,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.DiagnosticToSuppressionMapperTest",
         deps = [
             ":jscomp_core",
-            ":parsing",
-            ":pass_other",
+            ":jscomp_opt_passes",
             "@maven//:com_google_code_gson_gson",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -2042,7 +1967,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.DotFormatterTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -2073,9 +1997,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/Es6ConvertSuperTest.java"],
         test_class = "com.google.javascript.jscomp.Es6ConvertSuperTest",
         deps = [
-            ":colors",
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_codesubtree",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
@@ -2112,7 +2034,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.Es6ForOfConverterTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -2133,7 +2054,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.Es6NormalizeShorthandPropertiesTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -2236,9 +2156,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/Es6RewriteClassTest.java"],
         test_class = "com.google.javascript.jscomp.Es6RewriteClassTest",
         deps = [
-            ":colors",
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
@@ -2259,9 +2177,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/Es6RewriteDestructuringTest.java"],
         test_class = "com.google.javascript.jscomp.Es6RewriteDestructuringTest",
         deps = [
-            ":colors",
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
@@ -2282,9 +2198,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/Es6RewriteGeneratorsTest.java"],
         test_class = "com.google.javascript.jscomp.Es6RewriteGeneratorsTest",
         deps = [
-            ":colors",
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_codesubtree",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
@@ -2325,12 +2239,9 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.Es6RewriteModulesTest",
         deps = [
             ":jscomp_core",
-            ":parser_trees",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             ":th_test_com_google_javascript_jscomp_modulestestutils",
-            ":type",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -2368,7 +2279,6 @@ def define_test_targets():
             ":jscomp_core",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
-            ":type",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:junit_junit",
@@ -2402,7 +2312,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.Es6RewriteScriptsToModulesTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -2457,7 +2366,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.Es6TranspilationIntegrationTest",
         deps = [
             ":jscomp_core",
-            ":parser_trees",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -2495,7 +2403,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.EvaluationOrderTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -2511,8 +2418,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ExploitAssignsTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
-            ":pass_peephole",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -2545,10 +2451,8 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ExpressionDecomposerTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
-            ":type",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -2599,7 +2503,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ExtractPrototypeMemberDeclarationsTest",
         deps = [
             ":jscomp_core",
-            ":pass_analysis",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_jschunkgraphbuilder",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -2616,7 +2520,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/FixedPointGraphTraversalTest.java"],
         test_class = "com.google.javascript.jscomp.FixedPointGraphTraversalTest",
         deps = [
-            ":graph",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -2632,8 +2536,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.FlowSensitiveInlineVariablesTest",
         deps = [
             ":jscomp_core",
-            ":pass_dead_code",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -2666,8 +2569,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.FunctionArgumentInjectorTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -2687,8 +2589,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.FunctionInjectorTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -2708,7 +2609,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.FunctionRewriterTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -2725,8 +2626,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.FunctionToBlockMutatorTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -2743,7 +2643,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.FunctionTypeBuilderTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_rhino_testing_basejstypetestcase",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -2818,7 +2717,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.GatherRawExportsTest",
         deps = [
             ":jscomp_core",
-            ":pass_analysis",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -2838,7 +2737,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.GenerateExportsTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -2859,7 +2757,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.GlobalNamespaceTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_jschunkgraphbuilder",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_src_com_google_javascript_rhino_testing_typesubject",
@@ -2881,8 +2778,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.GoogleCodingConventionTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -2898,7 +2794,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.GuardedCallbackTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -2915,7 +2810,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/IdMappingUtilTest.java"],
         test_class = "com.google.javascript.jscomp.IdMappingUtilTest",
         deps = [
-            ":pass_other",
+            ":jscomp_opt_passes",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -2948,7 +2843,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.InferConstsTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -2968,8 +2862,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.InferJSDocInfoTest",
         deps = [
             ":jscomp_core",
-            ":parsing",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -3024,7 +2916,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.InlineAndCollapsePropertiesTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_jschunkgraphbuilder",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
@@ -3047,8 +2938,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.InlineCostEstimatorTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -3064,8 +2954,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.InlineFunctionsTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_jschunkgraphbuilder",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -3086,7 +2975,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.InlineObjectLiteralsTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -3104,9 +2993,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.InlinePropertiesTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
-            ":pass_remove_unused_code",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -3123,7 +3010,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.InlineSimpleMethodsTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -3140,7 +3027,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.InlineVariablesConstantsTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -3157,7 +3044,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.InlineVariablesTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_jschunkgraphbuilder",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -3175,7 +3062,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.InstrumentAsyncContextTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -3196,7 +3082,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.InvalidatingTypesTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_rhino_testing_testerrorreporter",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -3213,8 +3098,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.IsolatePolyfillsTest",
         deps = [
             ":jscomp_core",
-            ":pass_replace",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -3234,7 +3118,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.J2clAssertRemovalPassTest",
         deps = [
             ":jscomp_core",
-            ":pass_j2cl",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -3267,8 +3151,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.J2clClinitPrunerPassTest",
         deps = [
             ":jscomp_core",
-            ":pass_j2cl",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_codesubtree",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
@@ -3288,7 +3171,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.J2clConstantHoisterPassTest",
         deps = [
             ":jscomp_core",
-            ":pass_j2cl",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -3305,8 +3188,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.J2clEqualitySameRewriterPassTest",
         deps = [
             ":jscomp_core",
-            ":pass_j2cl",
-            ":pass_peephole",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -3323,8 +3205,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.J2clPassTest",
         deps = [
             ":jscomp_core",
-            ":pass_j2cl",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_colorsubject",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
@@ -3343,7 +3224,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.J2clPropertyInlinerPassTest",
         deps = [
             ":jscomp_core",
-            ":pass_j2cl",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -3379,8 +3260,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.J2clStringValueOfRewriterPassTest",
         deps = [
             ":jscomp_core",
-            ":pass_j2cl",
-            ":pass_peephole",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -3397,7 +3277,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.J2clSuppressWarningsGuardTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -3413,8 +3292,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.J2clUndefinedChecksRewriterPassTest",
         deps = [
             ":jscomp_core",
-            ":pass_j2cl",
-            ":pass_peephole",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -3431,7 +3309,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.J2clUtilGetDefineRewriterPassTest",
         deps = [
             ":jscomp_core",
-            ":pass_j2cl",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -3448,7 +3326,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.JSChunkGraphTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             "@maven//:com_google_code_gson_gson",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -3495,8 +3372,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.JSDocInfoPrinterTest",
         deps = [
             ":jscomp_core",
-            ":parsing",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -3512,7 +3387,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.JsMessageExtractorTest",
         deps = [
             ":jscomp_core",
-            ":pass_messages",
+            ":jscomp_opt_passes",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -3543,7 +3418,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.JsMessageVisitorTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":sourcemap",
             ":th_src_com_google_javascript_jscomp_testing_jscompcorrespondences",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
@@ -3595,7 +3469,6 @@ def define_test_targets():
         deps = [
             "//src/com/google/debugging/sourcemap/proto:mapping_java_proto",
             ":jscomp_core",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -3611,9 +3484,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.LinkedFlowScopeTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertypetestcase",
-            ":type",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -3651,8 +3522,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.LiveVariablesAnalysisTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -3668,8 +3538,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.LocaleDataPassesTest",
         deps = [
             ":jscomp_core",
-            ":pass_messages",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -3686,7 +3555,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.MakeDeclaredNamesUniqueTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -3706,7 +3574,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ManageClosureUnawareCodeTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -3740,7 +3607,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.MemoizedScopeCreatorTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -3756,8 +3622,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.MinimizeExitPointsTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
-            ":pass_peephole",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -3774,8 +3639,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.MinimizedConditionTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -3791,7 +3655,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.MissingProvideTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -3808,9 +3671,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.MultiPassTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
-            ":pass_peephole",
-            ":pass_remove_unused_code",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -3842,11 +3703,8 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/NestedCompilerRunnerTest.java"],
         test_class = "com.google.javascript.jscomp.NestedCompilerRunnerTest",
         deps = [
-            ":colors",
             ":default_pass_config",
             ":jscomp_core",
-            ":parser_trees",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_jscompcorrespondences",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -3867,8 +3725,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.NodeIteratorsTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -3884,7 +3741,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.NodeTraversalTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -3900,11 +3756,8 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/NodeUtilTest.java"],
         test_class = "com.google.javascript.jscomp.NodeUtilTest",
         deps = [
-            ":base",
             ":jscomp_core",
-            ":parser_trees",
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_parsing_parser_testing_featuresetsubject",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
@@ -3927,7 +3780,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.NormalizeTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -3948,9 +3800,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.OptimizeCallsIntegrationTest",
         deps = [
             ":jscomp_core",
-            ":pass_optimize",
-            ":pass_remove_unused_code",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -3968,7 +3818,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.OptimizeCallsTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -3988,7 +3837,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.OptimizeConstructorsTest",
         deps = [
             ":jscomp_core",
-            ":pass_optimize",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -4005,8 +3854,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.OptimizeLetAndConstTest",
         deps = [
             ":jscomp_core",
-            ":pass_optimize",
-            ":pass_peephole",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -4023,8 +3871,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.OptimizeParametersTest",
         deps = [
             ":jscomp_core",
-            ":pass_optimize",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_codesubtree",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -4045,7 +3892,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.OptimizeReturnsTest",
         deps = [
             ":jscomp_core",
-            ":pass_optimize",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -4061,7 +3908,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/OptionalChainTypeCheckTest.java"],
         test_class = "com.google.javascript.jscomp.OptionalChainTypeCheckTest",
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             ":th_test_com_google_javascript_jscomp_typechecktestcase",
             "@google_bazel_common//third_party/java/auto:value",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -4082,7 +3929,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.PartialCompilationTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -4101,7 +3947,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.PeepholeCollectPropertyAssignmentsTest",
         deps = [
             ":jscomp_core",
-            ":pass_peephole",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -4118,8 +3964,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.PeepholeFoldConstantsTest",
         deps = [
             ":jscomp_core",
-            ":pass_peephole",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -4140,8 +3985,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.PeepholeIntegrationTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
-            ":pass_peephole",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -4158,7 +4002,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.PeepholeMinimizeConditionsTest",
         deps = [
             ":jscomp_core",
-            ":pass_peephole",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -4175,9 +4019,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.PeepholeOptimizationsPassTest",
         deps = [
             ":jscomp_core",
-            ":parser_trees",
-            ":pass_peephole",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -4197,8 +4039,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.PeepholeRemoveDeadCodeTest",
         deps = [
             ":jscomp_core",
-            ":pass_peephole",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -4218,7 +4059,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.PeepholeReplaceKnownMethodsTest",
         deps = [
             ":jscomp_core",
-            ":pass_peephole",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -4238,7 +4079,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.PeepholeSubstituteAlternateSyntaxTest",
         deps = [
             ":jscomp_core",
-            ":pass_peephole",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -4255,7 +4096,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.PerformanceTrackerTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -4271,7 +4111,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.PhaseOptimizerTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -4286,9 +4125,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/PolyfillUsageFinderTest.java"],
         test_class = "com.google.javascript.jscomp.PolyfillUsageFinderTest",
         deps = [
-            ":colors",
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -4309,7 +4146,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.PolymerBehaviorExtractorTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_jserrorsubject",
             ":th_test_com_google_javascript_jscomp_compilertypetestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -4330,7 +4166,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.PolymerClassDefinitionTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_test_com_google_javascript_jscomp_compilertypetestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -4351,7 +4186,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.PolymerPassFindExternsTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -4371,7 +4205,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.PolymerPassStaticUtilsTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -4387,7 +4220,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.PolymerPassSuppressBehaviorsAndProtectKeysTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -4404,7 +4236,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.PolymerPassTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
@@ -4426,7 +4257,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ProcessClosurePrimitivesTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -4446,7 +4276,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ProcessClosureProvidesAndRequiresTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_jschunkgraphbuilder",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
@@ -4469,7 +4298,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ProcessCommonJSModulesTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             ":th_test_com_google_javascript_jscomp_modulestestutils",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -4490,8 +4318,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ProcessDefinesTest",
         deps = [
             ":jscomp_core",
-            ":parser_trees",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -4508,8 +4334,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ProcessTweaksTest",
         deps = [
             ":jscomp_core",
-            ":pass_replace",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -4542,7 +4367,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.PureFunctionIdentifierTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_jscompcorrespondences",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             ":th_test_com_google_javascript_jscomp_compilertypetestcase",
@@ -4563,7 +4387,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/RandomNameGeneratorTest.java"],
         test_class = "com.google.javascript.jscomp.RandomNameGeneratorTest",
         deps = [
-            ":pass_other",
+            ":jscomp_opt_passes",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -4579,7 +4403,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ReferenceCollectorTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -4600,7 +4423,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.RemoveCastNodesAndTrailingCommasTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -4636,8 +4458,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.RemoveUnnecessarySyntheticExternsTest",
         deps = [
             ":jscomp_core",
-            ":pass_dead_code",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -4654,7 +4475,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.RemoveUnusedCodeClassPropertiesTest",
         deps = [
             ":jscomp_core",
-            ":pass_remove_unused_code",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -4674,8 +4495,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.RemoveUnusedCodeNameAnalyzerTest",
         deps = [
             ":jscomp_core",
-            ":pass_remove_unused_code",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -4692,8 +4512,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.RemoveUnusedCodePrototypePropertiesTest",
         deps = [
             ":jscomp_core",
-            ":pass_remove_unused_code",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -4710,8 +4529,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.RemoveUnusedCodeTest",
         deps = [
             ":jscomp_core",
-            ":pass_remove_unused_code",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_jschunkgraphbuilder",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
@@ -4733,7 +4551,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.RemoveWeakSourcesTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -4766,7 +4583,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.RenameLocalVarsTest",
         deps = [
             ":jscomp_core",
-            ":pass_rename",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -4784,8 +4601,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.RenamePropertiesTest",
         deps = [
             ":jscomp_core",
-            ":pass_rename",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -4806,9 +4622,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.RenameVarsTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
-            ":pass_rename",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -4829,8 +4643,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ReplaceCssNamesTest",
         deps = [
             ":jscomp_core",
-            ":pass_replace",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -4850,8 +4663,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ReplaceIdGeneratorsTest",
         deps = [
             ":jscomp_core",
-            ":parser_trees",
-            ":pass_replace",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -4871,7 +4683,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ReplaceMessagesForChromeTest",
         deps = [
             ":jscomp_core",
-            ":pass_messages",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -4888,8 +4700,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ReplaceMessagesTest",
         deps = [
             ":jscomp_core",
-            ":pass_messages",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -4910,8 +4721,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ReplaceStringsTest",
         deps = [
             ":jscomp_core",
-            ":pass_replace",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -4931,7 +4741,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ReplaceTogglesTest",
         deps = [
             ":jscomp_core",
-            ":pass_replace",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -4948,7 +4758,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ReplacedStringsDecoderTest",
         deps = [
             ":jscomp_core",
-            ":pass_replace",
+            ":jscomp_opt_passes",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -4981,7 +4791,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.RescopeGlobalSymbolsTest",
         deps = [
             ":jscomp_core",
-            ":pass_misc_opt",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_jschunkgraphbuilder",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -5001,9 +4811,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/RewriteAsyncFunctionsTest.java"],
         test_class = "com.google.javascript.jscomp.RewriteAsyncFunctionsTest",
         deps = [
-            ":colors",
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_codesubtree",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
@@ -5025,9 +4833,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/RewriteAsyncIterationTest.java"],
         test_class = "com.google.javascript.jscomp.RewriteAsyncIterationTest",
         deps = [
-            ":colors",
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_codesubtree",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
@@ -5047,7 +4853,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.RewriteCallerCodeLocationTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -5066,10 +4871,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/RewriteCatchWithNoBindingTest.java"],
         test_class = "com.google.javascript.jscomp.RewriteCatchWithNoBindingTest",
         deps = [
-            ":colors",
             ":jscomp_core",
-            ":parser_trees",
-            ":rhino_core",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -5109,10 +4911,8 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.RewriteDynamicImportsTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
-            ":type",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -5131,7 +4931,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.RewriteGlobalDeclarationsForTryCatchWrappingTest",
         deps = [
             ":jscomp_core",
-            ":pass_es6_rewrite",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_jschunkgraphbuilder",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -5149,7 +4949,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.RewriteGoogJsImportsTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -5169,7 +4968,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.RewriteJsonToModuleTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -5189,7 +4987,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.RewriteLogicalAssignmentOperatorsTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -5242,9 +5039,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/RewriteObjectSpreadTest.java"],
         test_class = "com.google.javascript.jscomp.RewriteObjectSpreadTest",
         deps = [
-            ":colors",
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_codesubtree",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
@@ -5298,7 +5093,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.RhinoErrorReporterTest",
         deps = [
             ":jscomp_core",
-            ":parsing",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -5313,9 +5107,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/RuntimeLibraryTypedAstInjectionTest.java"],
         test_class = "com.google.javascript.jscomp.RuntimeLibraryTypedAstInjectionTest",
         deps = [
-            ":colors",
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -5336,7 +5128,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.SafariSuspensionReparseWorkaroundTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -5356,7 +5147,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ScopeTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -5372,7 +5162,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ScopedAliasesTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -5393,9 +5182,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.SemanticReverseAbstractInterpreterTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertypetestcase",
-            ":type",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:junit_junit",
@@ -5428,7 +5215,6 @@ def define_test_targets():
         deps = [
             "//src/com/google/javascript/rhino/typed_ast:typed_ast_java_proto",
             ":jscomp_core",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -5445,7 +5231,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.SourceInformationAnnotatorTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -5515,8 +5300,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.StatementFusionTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
-            ":pass_peephole",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -5549,7 +5333,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.StripCodeTest",
         deps = [
             ":jscomp_core",
-            ":pass_replace",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -5586,7 +5370,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.SubstituteEs6SyntaxTest",
         deps = [
             ":jscomp_core",
-            ":pass_normalize",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -5603,9 +5387,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.SymbolTableTest",
         deps = [
             ":jscomp_core",
-            ":parsing",
-            ":pass_other",
-            ":rhino_core",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_src_com_google_javascript_rhino_testing_typesubject",
             ":th_test_com_google_javascript_jscomp_compilertypetestcase",
@@ -5629,7 +5410,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.SyntacticScopeCreatorTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_scopesubject",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -5647,7 +5427,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.TemplateAstMatcherTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -5666,7 +5445,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.TimelineTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -5682,7 +5460,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.TranspileAndOptimizeClosureUnawareTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -5770,8 +5547,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.TypeCheckFunctionCheckTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -5839,7 +5615,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/TypeCheckTemplatizedTest.java"],
         test_class = "com.google.javascript.jscomp.TypeCheckTemplatizedTest",
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             ":th_src_com_google_javascript_rhino_testing_typesubject",
             ":th_test_com_google_javascript_jscomp_typechecktestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -5857,15 +5633,12 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.TypeCheckTest",
         deps = [
             ":jscomp_core",
-            ":parsing",
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_scopesubject",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_src_com_google_javascript_rhino_testing_typesubject",
             ":th_test_com_google_javascript_jscomp_typechecktestcase",
-            ":type",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -5884,9 +5657,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.TypeCheckTypedPercentTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
-            ":type",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -5902,11 +5673,9 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.TypeInferenceTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_scopesubject",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_src_com_google_javascript_rhino_testing_typesubject",
-            ":type",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -5922,7 +5691,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.TypeMatchingStrategyTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -5941,8 +5709,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.TypeTransformationTest",
         deps = [
             ":jscomp_core",
-            ":parsing",
-            ":rhino_core",
             ":th_src_com_google_javascript_rhino_testing_testerrorreporter",
             ":th_test_com_google_javascript_jscomp_compilertypetestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -5963,7 +5729,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.TypeValidatorTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -5983,7 +5748,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.TypedScopeCreatorTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_scopesubject",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_src_com_google_javascript_jscomp_testing_typedvarsubject",
@@ -6041,9 +5805,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.ValidityCheckTest",
         deps = [
             ":jscomp_core",
-            ":parser_trees",
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -6063,7 +5825,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.VarCheckTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_jschunkgraphbuilder",
             ":th_src_com_google_javascript_jscomp_testing_scopesubject",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
@@ -6118,7 +5879,7 @@ def define_test_targets():
         deps = [
             "//src/com/google/debugging/sourcemap/proto:mapping_java_proto",
             ":jscomp_core",
-            ":pass_other",
+            ":jscomp_opt_passes",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -6133,10 +5894,8 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/WarningsGuardTest.java"],
         test_class = "com.google.javascript.jscomp.WarningsGuardTest",
         deps = [
-            ":base",
             ":jscomp_core",
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -6197,7 +5956,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/ant/AntClassesExistTest.java"],
         test_class = "com.google.javascript.jscomp.ant.AntClassesExistTest",
         deps = [
-            ":ant",
+            ":cli_lib",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -6212,7 +5971,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/base/JSCompDoublesTest.java"],
         test_class = "com.google.javascript.jscomp.base.JSCompDoublesTest",
         deps = [
-            ":base",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -6227,7 +5986,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/base/LinkedIdentityHashMapTest.java"],
         test_class = "com.google.javascript.jscomp.base.LinkedIdentityHashMapTest",
         deps = [
-            ":base",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -6242,7 +6001,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/base/LinkedIdentityHashSetTest.java"],
         test_class = "com.google.javascript.jscomp.base.LinkedIdentityHashSetTest",
         deps = [
-            ":base",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -6257,7 +6016,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/base/TriTest.java"],
         test_class = "com.google.javascript.jscomp.base.TriTest",
         deps = [
-            ":base",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -6272,7 +6031,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/colors/ColorIdTest.java"],
         test_class = "com.google.javascript.jscomp.colors.ColorIdTest",
         deps = [
-            ":colors",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_protobuf_protobuf_java",
@@ -6288,7 +6047,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/colors/ColorTest.java"],
         test_class = "com.google.javascript.jscomp.colors.ColorTest",
         deps = [
-            ":colors",
+            ":jscomp_core",
             ":th_src_com_google_javascript_jscomp_testing_colorsubject",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -6340,7 +6099,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.deps.DepsFileRegexParserTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
+            ":jscomp_opt_passes",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -6356,7 +6115,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.deps.DepsGeneratorTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_jscompcorrespondences",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -6372,7 +6131,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/deps/JsFileFullParserTest.java"],
         test_class = "com.google.javascript.jscomp.deps.JsFileFullParserTest",
         deps = [
-            ":jscomp_core",
+            ":jscomp_opt_passes",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -6388,7 +6147,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.deps.JsFileLineParserTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
+            ":jscomp_opt_passes",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -6404,7 +6163,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.deps.JsFileRegexParserTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_jscompcorrespondences",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -6435,7 +6194,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/deps/PathUtilTest.java"],
         test_class = "com.google.javascript.jscomp.deps.PathUtilTest",
         deps = [
-            ":jscomp_core",
+            ":jscomp_opt_passes",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -6480,7 +6239,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/diagnostic/LogsGsonTest.java"],
         test_class = "com.google.javascript.jscomp.diagnostic.LogsGsonTest",
         deps = [
-            ":diagnostic",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -6496,7 +6255,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.disambiguate.AmbiguatePropertiesTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -6516,7 +6275,6 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/disambiguate/ClusterPropagatorTest.java"],
         test_class = "com.google.javascript.jscomp.disambiguate.ClusterPropagatorTest",
         deps = [
-            ":colors",
             ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -6532,9 +6290,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/disambiguate/ColorFindPropertyReferencesTest.java"],
         test_class = "com.google.javascript.jscomp.disambiguate.ColorFindPropertyReferencesTest",
         deps = [
-            ":colors",
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -6554,10 +6310,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/disambiguate/ColorGraphBuilderTest.java"],
         test_class = "com.google.javascript.jscomp.disambiguate.ColorGraphBuilderTest",
         deps = [
-            ":colors",
-            ":graph",
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -6576,7 +6329,6 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/disambiguate/ColorGraphNodeFactoryTest.java"],
         test_class = "com.google.javascript.jscomp.disambiguate.ColorGraphNodeFactoryTest",
         deps = [
-            ":colors",
             ":jscomp_core",
             ":th_src_com_google_javascript_jscomp_testing_jscompcorrespondences",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -6614,7 +6366,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.disambiguate.UseSiteRenamerTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -6629,7 +6380,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/graph/CheckPathsBetweenNodesTest.java"],
         test_class = "com.google.javascript.jscomp.graph.CheckPathsBetweenNodesTest",
         deps = [
-            ":graph",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -6644,7 +6395,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/graph/DominatorTreeTest.java"],
         test_class = "com.google.javascript.jscomp.graph.DominatorTreeTest",
         deps = [
-            ":graph",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -6659,7 +6410,8 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/graph/GraphColoringTest.java"],
         test_class = "com.google.javascript.jscomp.graph.GraphColoringTest",
         deps = [
-            ":graph",
+            ":jscomp_core",
+            ":jscomp_opt_passes",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -6674,7 +6426,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/graph/GraphReachabilityTest.java"],
         test_class = "com.google.javascript.jscomp.graph.GraphReachabilityTest",
         deps = [
-            ":graph",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -6689,7 +6441,8 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/graph/GraphTest.java"],
         test_class = "com.google.javascript.jscomp.graph.GraphTest",
         deps = [
-            ":graph",
+            ":jscomp_core",
+            ":jscomp_opt_passes",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -6704,7 +6457,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/graph/LowestCommonAncestorFinderTest.java"],
         test_class = "com.google.javascript.jscomp.graph.LowestCommonAncestorFinderTest",
         deps = [
-            ":graph",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -6719,7 +6472,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/graph/StandardUnionFindTest.java"],
         test_class = "com.google.javascript.jscomp.graph.StandardUnionFindTest",
         deps = [
-            ":graph",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -6800,8 +6553,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.integration.AdvancedOptimizationsIntegrationTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_jscompcorrespondences",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
@@ -6825,8 +6577,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.integration.ClosureIntegrationTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_jschunkgraphbuilder",
             ":th_src_com_google_javascript_jscomp_testing_jscompcorrespondences",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
@@ -6869,9 +6620,7 @@ def define_test_targets():
         deps = [
             "//src/com/google/javascript/jscomp/conformance:conformance_java_proto",
             ":jscomp_core",
-            ":parsing",
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_test_com_google_javascript_jscomp_integration_integrationtestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -6894,7 +6643,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.integration.CommonJSIntegrationTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_integration_integrationtestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -6912,7 +6661,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.integration.ES2021IntegrationTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_test_com_google_javascript_jscomp_integration_integrationtestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -6932,7 +6681,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.integration.ES2022IntegrationTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_test_com_google_javascript_jscomp_integration_integrationtestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -6971,7 +6720,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.integration.GetterAndSetterIntegrationTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_integration_integrationtestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -6993,9 +6742,7 @@ def define_test_targets():
         deps = [
             ":cli_lib",
             ":jscomp_core",
-            ":pass_cross_chunk",
-            ":pass_other",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_codesubtree",
             ":th_src_com_google_javascript_jscomp_testing_jscompcorrespondences",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
@@ -7039,7 +6786,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.integration.OptionalChainingIntegrationTest",
         deps = [
             ":jscomp_core",
-            ":pass_other",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_test_com_google_javascript_jscomp_integration_integrationtestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -7059,8 +6806,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.integration.PolymerIntegrationTest",
         deps = [
             ":jscomp_core",
-            ":parsing",
-            ":pass_other",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_test_com_google_javascript_jscomp_integration_integrationtestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -7102,8 +6848,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.integration.TypedAstIntegrationTest",
         deps = [
             ":jscomp_core",
-            ":pass_cross_chunk",
-            ":rhino_core",
+            ":jscomp_opt_passes",
             ":th_src_com_google_javascript_jscomp_testing_jscompcorrespondences",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
@@ -7127,8 +6872,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.js.RuntimeJsLibManagerTest",
         deps = [
             ":jscomp_core",
-            ":parser_trees",
-            ":rhino_core",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -7310,7 +7053,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.lint.CheckInterfacesTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -7330,8 +7072,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.lint.CheckJSDocStyleTest",
         deps = [
             ":jscomp_core",
-            ":parsing",
-            ":pass_other",
+            ":jscomp_opt_passes",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -7364,7 +7105,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.lint.CheckNestedNamesTest",
         deps = [
             ":jscomp_core",
-            ":parsing",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -7446,8 +7186,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.lint.CheckProvidesSortedTest",
         deps = [
             ":jscomp_core",
-            ":parsing",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -7464,8 +7202,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.lint.CheckRequiresSortedTest",
         deps = [
             ":jscomp_core",
-            ":parsing",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:junit_junit",
@@ -7545,8 +7281,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/parsing/AttachJsdocsTest.java"],
         test_class = "com.google.javascript.jscomp.parsing.AttachJsdocsTest",
         deps = [
-            ":parsing",
-            ":rhino_core",
+            ":jscomp_core",
             ":th_src_com_google_javascript_rhino_testing_basejstypetestcase",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_src_com_google_javascript_rhino_testing_testerrorreporter",
@@ -7565,8 +7300,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.parsing.JsDocInfoParserTest",
         deps = [
             ":jscomp_core",
-            ":parsing",
-            ":rhino_core",
             ":th_src_com_google_javascript_rhino_testing_basejstypetestcase",
             ":th_src_com_google_javascript_rhino_testing_mapbasedscope",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
@@ -7586,7 +7319,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/parsing/JsDocTokenStreamTest.java"],
         test_class = "com.google.javascript.jscomp.parsing.JsDocTokenStreamTest",
         deps = [
-            ":parsing",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -7602,9 +7335,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.parsing.ParserTest",
         deps = [
             ":jscomp_core",
-            ":parser_trees",
-            ":parsing",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_parsing_parser_testing_featuresetsubject",
             ":th_src_com_google_javascript_jscomp_testing_codesubtree",
             ":th_src_com_google_javascript_rhino_testing_basejstypetestcase",
@@ -7624,8 +7354,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/parsing/ParsingUtilTest.java"],
         test_class = "com.google.javascript.jscomp.parsing.ParsingUtilTest",
         deps = [
-            ":parsing",
-            ":rhino_core",
+            ":jscomp_core",
             ":th_src_com_google_javascript_rhino_testing_testerrorreporter",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -7641,7 +7370,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/parsing/parser/FeatureSetTest.java"],
         test_class = "com.google.javascript.jscomp.parsing.parser.FeatureSetTest",
         deps = [
-            ":parser_trees",
+            ":jscomp_core",
             ":th_src_com_google_javascript_jscomp_parsing_parser_testing_featuresetsubject",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -7657,7 +7386,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/regex/RegExpTreeTest.java"],
         test_class = "com.google.javascript.jscomp.regex.RegExpTreeTest",
         deps = [
-            ":regex",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -7673,7 +7402,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.serialization.ColorPoolTest",
         deps = [
             "//src/com/google/javascript/rhino/typed_ast:typed_ast_java_proto",
-            ":colors",
             ":jscomp_core",
             ":th_src_com_google_javascript_jscomp_testing_colorsubject",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -7692,7 +7420,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.serialization.ColorSerializerTest",
         deps = [
             "//src/com/google/javascript/rhino/typed_ast:typed_ast_java_proto",
-            ":colors",
             ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -7710,7 +7437,6 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.serialization.JSDocSerializerTest",
         deps = [
             ":jscomp_core",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -7725,9 +7451,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/jscomp/serialization/JSTypeColorIdHasherTest.java"],
         test_class = "com.google.javascript.jscomp.serialization.JSTypeColorIdHasherTest",
         deps = [
-            ":colors",
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -7747,9 +7471,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.serialization.JSTypeReconserializerTest",
         deps = [
             "//src/com/google/javascript/rhino/typed_ast:typed_ast_java_proto",
-            ":colors",
             ":jscomp_core",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -7772,10 +7494,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.serialization.SerializeAndDeserializeAstTest",
         deps = [
             "//src/com/google/javascript/rhino/typed_ast:typed_ast_java_proto",
-            ":colors",
             ":jscomp_core",
-            ":parser_trees",
-            ":rhino_core",
             ":th_src_com_google_javascript_jscomp_testing_codesubtree",
             ":th_src_com_google_javascript_jscomp_testing_colorsubject",
             ":th_src_com_google_javascript_jscomp_testing_testexternsbuilder",
@@ -7825,8 +7544,6 @@ def define_test_targets():
         deps = [
             "//src/com/google/javascript/rhino/typed_ast:typed_ast_java_proto",
             ":jscomp_core",
-            ":rhino_core",
-            ":type",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -7860,7 +7577,6 @@ def define_test_targets():
         deps = [
             "//src/com/google/javascript/rhino/typed_ast:typed_ast_java_proto",
             ":jscomp_core",
-            ":rhino_core",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -7918,6 +7634,7 @@ def define_test_targets():
         test_class = "com.google.javascript.jscomp.transpile.CachingTranspilerTest",
         deps = [
             ":jscomp_core",
+            ":jscomp_opt_passes",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -7956,8 +7673,6 @@ def define_test_targets():
         test_class = "com.google.javascript.refactoring.ApplySuggestedFixesTest",
         deps = [
             ":jscomp_core",
-            ":refactoring",
-            ":rhino_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -7973,9 +7688,7 @@ def define_test_targets():
         test_class = "com.google.javascript.refactoring.ErrorToFixMapperTest",
         deps = [
             ":jscomp_core",
-            ":parsing",
-            ":pass_other",
-            ":refactoring",
+            ":jscomp_opt_passes",
             "@google_bazel_common//third_party/java/auto:value",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -7994,7 +7707,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/refactoring/RequireAliasGeneratorTest.java"],
         test_class = "com.google.javascript.refactoring.RequireAliasGeneratorTest",
         deps = [
-            ":refactoring",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -8010,7 +7723,6 @@ def define_test_targets():
         test_class = "com.google.javascript.refactoring.ScriptMetadataTest",
         deps = [
             ":jscomp_core",
-            ":refactoring",
             ":th_test_com_google_javascript_jscomp_compilertestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -8030,8 +7742,6 @@ def define_test_targets():
         test_class = "com.google.javascript.refactoring.SuggestedFixTest",
         deps = [
             ":jscomp_core",
-            ":refactoring",
-            ":rhino_core",
             ":th_src_com_google_javascript_refactoring_testing_suggestedfixes",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -8047,7 +7757,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/rhino/HamtPMapTest.java"],
         test_class = "com.google.javascript.rhino.HamtPMapTest",
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -8062,7 +7772,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/rhino/IRTest.java"],
         test_class = "com.google.javascript.rhino.IRTest",
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -8077,7 +7787,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/rhino/JSDocInfoTest.java"],
         test_class = "com.google.javascript.rhino.JSDocInfoTest",
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             ":th_src_com_google_javascript_rhino_testing_testerrorreporter",
             ":th_src_com_google_javascript_rhino_testing_typesubject",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -8094,7 +7804,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/rhino/JSTypeExpressionTest.java"],
         test_class = "com.google.javascript.rhino.JSTypeExpressionTest",
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -8110,8 +7820,7 @@ def define_test_targets():
         test_class = "com.google.javascript.rhino.NodeTest",
         deps = [
             "//src/com/google/javascript/rhino/typed_ast:typed_ast_java_proto",
-            ":colors",
-            ":rhino_core",
+            ":jscomp_core",
             ":th_src_com_google_javascript_rhino_testing_nodesubject",
             ":th_src_com_google_javascript_rhino_testing_testerrorreporter",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -8128,7 +7837,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/rhino/QualifiedNameTest.java"],
         test_class = "com.google.javascript.rhino.QualifiedNameTest",
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -8143,7 +7852,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/rhino/RhinoStringPoolTest.java"],
         test_class = "com.google.javascript.rhino.RhinoStringPoolTest",
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -8158,7 +7867,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/rhino/jstype/BigIntTypeTest.java"],
         test_class = "com.google.javascript.rhino.jstype.BigIntTypeTest",
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             ":th_src_com_google_javascript_rhino_testing_asserts",
             ":th_src_com_google_javascript_rhino_testing_basejstypetestcase",
             ":th_src_com_google_javascript_rhino_testing_mapbasedscope",
@@ -8177,7 +7886,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/rhino/jstype/BooleanLiteralSetTest.java"],
         test_class = "com.google.javascript.rhino.jstype.BooleanLiteralSetTest",
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
             "@maven//:com_google_truth_extensions_truth_java8_extension",
@@ -8192,7 +7901,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/rhino/jstype/EnumElementTypeTest.java"],
         test_class = "com.google.javascript.rhino.jstype.EnumElementTypeTest",
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             ":th_src_com_google_javascript_rhino_testing_basejstypetestcase",
             ":th_src_com_google_javascript_rhino_testing_mapbasedscope",
             ":th_src_com_google_javascript_rhino_testing_typesubject",
@@ -8210,7 +7919,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/rhino/jstype/FunctionParamBuilderTest.java"],
         test_class = "com.google.javascript.rhino.jstype.FunctionParamBuilderTest",
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             ":th_src_com_google_javascript_rhino_testing_basejstypetestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -8226,7 +7935,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/rhino/jstype/FunctionTypeTest.java"],
         test_class = "com.google.javascript.rhino.jstype.FunctionTypeTest",
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             ":th_src_com_google_javascript_rhino_testing_asserts",
             ":th_src_com_google_javascript_rhino_testing_basejstypetestcase",
             ":th_src_com_google_javascript_rhino_testing_mapbasedscope",
@@ -8246,7 +7955,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/rhino/jstype/JSTypeRegistryTest.java"],
         test_class = "com.google.javascript.rhino.jstype.JSTypeRegistryTest",
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             ":th_src_com_google_javascript_rhino_testing_abstractstaticscope",
             ":th_src_com_google_javascript_rhino_testing_mapbasedscope",
             ":th_src_com_google_javascript_rhino_testing_testerrorreporter",
@@ -8265,7 +7974,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/rhino/jstype/JSTypeResolverTest.java"],
         test_class = "com.google.javascript.rhino.jstype.JSTypeResolverTest",
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             ":th_test_com_google_javascript_rhino_jstype_unittestingjstype",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -8281,8 +7990,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/rhino/jstype/JSTypeTest.java"],
         test_class = "com.google.javascript.rhino.jstype.JSTypeTest",
         deps = [
-            ":base",
-            ":rhino_core",
+            ":jscomp_core",
             ":th_src_com_google_javascript_rhino_testing_asserts",
             ":th_src_com_google_javascript_rhino_testing_basejstypetestcase",
             ":th_src_com_google_javascript_rhino_testing_mapbasedscope",
@@ -8302,7 +8010,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/rhino/jstype/NamedTypeTest.java"],
         test_class = "com.google.javascript.rhino.jstype.NamedTypeTest",
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             ":th_src_com_google_javascript_rhino_testing_abstractstaticscope",
             ":th_src_com_google_javascript_rhino_testing_basejstypetestcase",
             ":th_src_com_google_javascript_rhino_testing_mapbasedscope",
@@ -8322,7 +8030,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/rhino/jstype/PropertyMapTest.java"],
         test_class = "com.google.javascript.rhino.jstype.PropertyMapTest",
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             ":th_src_com_google_javascript_rhino_testing_testerrorreporter",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -8338,7 +8046,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/rhino/jstype/PrototypeObjectTypeTest.java"],
         test_class = "com.google.javascript.rhino.jstype.PrototypeObjectTypeTest",
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             ":th_src_com_google_javascript_rhino_testing_basejstypetestcase",
             "@maven//:com_google_errorprone_error_prone_annotations",
             "@maven//:com_google_guava_guava",
@@ -8354,7 +8062,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/rhino/jstype/RecordTypeTest.java"],
         test_class = "com.google.javascript.rhino.jstype.RecordTypeTest",
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             ":th_src_com_google_javascript_rhino_testing_asserts",
             ":th_src_com_google_javascript_rhino_testing_basejstypetestcase",
             ":th_src_com_google_javascript_rhino_testing_typesubject",
@@ -8372,7 +8080,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/rhino/jstype/SymbolTypeTest.java"],
         test_class = "com.google.javascript.rhino.jstype.SymbolTypeTest",
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             ":th_src_com_google_javascript_rhino_testing_basejstypetestcase",
             ":th_src_com_google_javascript_rhino_testing_typesubject",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -8389,7 +8097,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/rhino/jstype/TemplateTypeMapTest.java"],
         test_class = "com.google.javascript.rhino.jstype.TemplateTypeMapTest",
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             ":th_src_com_google_javascript_rhino_testing_basejstypetestcase",
             ":th_src_com_google_javascript_rhino_testing_templatetypemapsubject",
             ":th_src_com_google_javascript_rhino_testing_typesubject",
@@ -8406,7 +8114,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/rhino/jstype/TemplateTypeTest.java"],
         test_class = "com.google.javascript.rhino.jstype.TemplateTypeTest",
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             ":th_src_com_google_javascript_rhino_testing_basejstypetestcase",
             ":th_src_com_google_javascript_rhino_testing_typesubject",
             "@maven//:com_google_errorprone_error_prone_annotations",
@@ -8423,7 +8131,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/rhino/jstype/TemplatizedTypeTest.java"],
         test_class = "com.google.javascript.rhino.jstype.TemplatizedTypeTest",
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             ":th_src_com_google_javascript_rhino_testing_basejstypetestcase",
             ":th_src_com_google_javascript_rhino_testing_mapbasedscope",
             ":th_src_com_google_javascript_rhino_testing_typesubject",
@@ -8441,7 +8149,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/rhino/jstype/UnionTypeBuilderTest.java"],
         test_class = "com.google.javascript.rhino.jstype.UnionTypeBuilderTest",
         deps = [
-            ":rhino_core",
+            ":jscomp_core",
             ":th_src_com_google_javascript_rhino_testing_basejstypetestcase",
             ":th_src_com_google_javascript_rhino_testing_mapbasedscope",
             ":th_src_com_google_javascript_rhino_testing_typesubject",
@@ -8459,8 +8167,7 @@ def define_test_targets():
         srcs = ["test/com/google/javascript/rhino/jstype/UnionTypeTest.java"],
         test_class = "com.google.javascript.rhino.jstype.UnionTypeTest",
         deps = [
-            ":base",
-            ":rhino_core",
+            ":jscomp_core",
             ":th_src_com_google_javascript_rhino_testing_asserts",
             ":th_src_com_google_javascript_rhino_testing_basejstypetestcase",
             ":th_src_com_google_javascript_rhino_testing_mapbasedscope",
