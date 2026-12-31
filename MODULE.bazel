@@ -5,8 +5,7 @@ single_version_override(
     module_name = "protobuf",
     patch_strip = 1,
     patches = [
-        "//third_party_patches:protobuf_track4a_java_core.patch",
-        "//third_party_patches:protobuf_track4a_java_lite.patch",
+        "//third_party_patches:protobuf_track4b_bazel8_prebuilt_protoc.patch",
     ],
     version = "36.2",
 )
