@@ -6,6 +6,7 @@ single_version_override(
     patch_strip = 1,
     patches = [
         "//third_party_patches:protobuf_track4b_bazel8_prebuilt_protoc.patch",
+        "//third_party_patches:protobuf_track4c_maven_runtime.patch",
     ],
     version = "36.2",
 )
