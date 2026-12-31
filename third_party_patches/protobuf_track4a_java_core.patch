@@ -1,0 +1,13 @@
+diff --git a/java/core/BUILD.bazel b/java/core/BUILD.bazel
+--- a/java/core/BUILD.bazel
++++ b/java/core/BUILD.bazel
+@@ -333,6 +333,9 @@
+         "//:wrappers_proto",
+     ],
+     command_line = "--java_out=$(OUT)",
++    plugin = "//src/google/protobuf/compiler/java:protoc-gen-java",
++    plugin_format_flag = "--plugin=protoc-gen-java=%s",
++    protoc_minimal_do_not_use = "//src/google/protobuf/compiler:protoc_minimal",
+     runtime = ":core",
+     visibility = ["//visibility:public"],
+ )

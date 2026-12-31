@@ -1,0 +1,12 @@
+diff --git a/java/core/BUILD.bazel b/java/core/BUILD.bazel
+--- a/java/core/BUILD.bazel
++++ b/java/core/BUILD.bazel
+@@ -333,7 +333,7 @@
+         "//:wrappers_proto",
+     ],
+     command_line = "--java_out=$(OUT)",
+-    runtime = ":core",
++    runtime = "@maven//:com_google_protobuf_protobuf_java",
+     visibility = ["//visibility:public"],
+ )
+ 

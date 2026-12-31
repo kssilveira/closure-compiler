@@ -1,0 +1,12 @@
+diff --git a/bazel/private/toolchain_helpers.bzl b/bazel/private/toolchain_helpers.bzl
+--- a/bazel/private/toolchain_helpers.bzl
++++ b/bazel/private/toolchain_helpers.bzl
+@@ -18,7 +18,7 @@
+ load("//bazel/flags:flags.bzl", "get_flag_value")
+ load("//bazel/private:native.bzl", "native_proto_common")
+ 
+-_incompatible_toolchain_resolution = getattr(native_proto_common, "INCOMPATIBLE_ENABLE_PROTO_TOOLCHAIN_RESOLUTION", False)
++_incompatible_toolchain_resolution = True
+ 
+ def _find_toolchain(ctx, legacy_attr, toolchain_type):
+     if _incompatible_toolchain_resolution:
